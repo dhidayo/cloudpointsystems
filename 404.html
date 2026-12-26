@@ -2,9 +2,20 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script>
+        // A survey's short link, /survey/s/<code>, has no page of its own until the app is next published.
+        // The app knows what to do with it, and with any other address under /survey/ that does not exist.
+        (function () {
+            var p = location.pathname;
+            if (p.indexOf('/survey/') !== 0) return;
+            var m = p.match(/^\/survey\/s\/([A-Za-z0-9]+)\/?$/);
+            document.documentElement.style.visibility = 'hidden';
+            location.replace(m ? '/survey/?s=' + m[1] : '/survey/?lost');
+        })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page Not Found | Cloudpoint Systems Ltd</title>
-    <link rel="icon" type="image/png" href="assets/images/Favicon.png">
+    <link rel="icon" type="image/png" href="/assets/images/Favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -30,18 +41,24 @@
             </p>
             
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="index.html" class="bg-blue-600 text-white px-10 py-4 rounded-xl font-bold shadow-xl shadow-blue-200 hover:-translate-y-1 transition">
+                <a href="/" class="bg-blue-600 text-white px-10 py-4 rounded-xl font-bold shadow-xl shadow-blue-200 hover:-translate-y-1 transition">
                     Return Home
                 </a>
-                <a href="services.html" class="bg-white border border-slate-200 text-slate-700 px-10 py-4 rounded-xl font-bold hover:bg-slate-50 transition">
+                <a href="/services.html" class="bg-white border border-slate-200 text-slate-700 px-10 py-4 rounded-xl font-bold hover:bg-slate-50 transition">
                     Explore Solutions
                 </a>
             </div>
+            <p class="mt-8 text-slate-600">
+                Or go to
+                <a href="/about.html" class="text-blue-700 underline font-semibold">About us</a>,
+                <a href="/contact.html" class="text-blue-700 underline font-semibold">Contact</a> or
+                <a href="/survey/find/" class="text-blue-700 underline font-semibold">Research surveys</a>
+            </p>
         </div>
     </main>
 
     <footer class="bg-white border-t border-slate-100 py-10 px-6 text-center">
-        <img src="assets/images/Logo.png" alt="Cloudpoint Logo" class="h-8 mx-auto mb-4">
+        <img src="/assets/images/Logo.png" alt="Cloudpoint Logo" class="h-8 mx-auto mb-4">
         <p class="text-slate-400 text-xs">© 2026 Cloudpoint Systems Limited. All Rights Reserved.</p>
     </footer>
 
